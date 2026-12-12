@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -10,6 +9,7 @@ import (
 	"net/netip"
 	"os"
 	"path/filepath"
+	"slices"
 )
 
 type config struct {
@@ -106,6 +106,21 @@ func (c config) checkLAN() error {
 	return nil
 }
 
+// Check exact names before decoding. Go's struct decoder also matches names
+// case-insensitively and can merge repeated objects.
+func configFields(data []byte, allowed ...string) map[string]json.RawMessage {
+	fields, err := jsonObject(data)
+	if err != nil {
+		return nil
+	}
+	for name := range fields {
+		if !slices.Contains(allowed, name) {
+			return nil
+		}
+	}
+	return fields
+}
+
 func loadConfig(dir string) (config, error) {
 	var c config
 	if err := checkPrivateDir(dir); err != nil {
@@ -120,13 +135,10 @@ func loadConfig(dir string) (config, error) {
 	if err != nil || len(b) > 4096 {
 		return c, errors.New("cannot read bounded configuration")
 	}
-	if _, err := jsonObject(b); err != nil {
-		return c, errors.New("invalid_config")
-	}
 	// Disallow fields that might imply unsupported behavior or hidden destinations.
-	d := json.NewDecoder(bytes.NewReader(b))
-	d.DisallowUnknownFields()
-	if err := d.Decode(&c); err != nil {
+	fields := configFields(b, "role", "pairing", "lan", "broadcast", "mac")
+	if fields == nil || configFields(fields["pairing"], "v", "host", "key", "name") == nil ||
+		json.Unmarshal(b, &c) != nil {
 		return config{}, errors.New("invalid_config")
 	}
 	return c, c.validate()

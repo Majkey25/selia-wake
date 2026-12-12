@@ -98,6 +98,47 @@ func TestCLIImportStatusAndExplicitExport(t *testing.T) {
 	}
 }
 
+func TestStatusRejectsAmbiguousOrUnknownFields(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "config")
+	c := config{
+		Role: "waker", Pairing: testPairing(),
+		LAN: "192.168.1.20", Broadcast: "192.168.1.255", MAC: "02:11:22:33:44:55",
+	}
+	if err := saveConfig(dir, c); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, "config.json")
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	args := []string{"--config-dir", dir, "status"}
+	if err := run(context.Background(), args, nil, io.Discard); err != nil {
+		t.Fatalf("valid Waker status: %v", err)
+	}
+	data := string(b)
+	for name, input := range map[string]string{
+		"two hosts":        strings.Replace(data, `"name":`, `"host":"100.64.0.1","name":`, 1),
+		"escaped host":     strings.Replace(data, `"name":`, `"h\u006fst":"100.64.0.1","name":`, 1),
+		"host alias":       strings.Replace(data, `"name":`, `"Host":"100.64.0.1","name":`, 1),
+		"pairing alias":    strings.Replace(data, `"lan":`, `"Pairing":{"host":"100.64.0.1"},"lan":`, 1),
+		"target MAC alias": strings.Replace(data, `"mac":`, `"MAC":"02:11:22:33:44:66","mac":`, 1),
+		"unknown pairing":  strings.Replace(data, `"name":`, `"port":22,"name":`, 1),
+		"unknown config":   strings.Replace(data, `"lan":`, `"destination":"10.0.0.1","lan":`, 1),
+	} {
+		t.Run(name, func(t *testing.T) {
+			if err := os.WriteFile(path, []byte(input), 0600); err != nil {
+				t.Fatal(err)
+			}
+			var out bytes.Buffer
+			err := run(context.Background(), args, nil, &out)
+			if err == nil || err.Error() != "invalid_config" || out.Len() != 0 {
+				t.Fatal("expected invalid_config and no status output")
+			}
+		})
+	}
+}
+
 func TestInvalidConfigDoesNotCreateSecret(t *testing.T) {
 	for _, c := range []config{
 		{Role: "other", Pairing: testPairing()},
