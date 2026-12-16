@@ -10,7 +10,7 @@
 [![CLI x64, ARM64 and ARMv7](https://img.shields.io/badge/CLI-x64%20%7C%20ARM64%20%7C%20ARMv7-00ADD8?style=flat-square&logo=go&logoColor=white)](docs/cli.md)
 [![Tailscale required](https://img.shields.io/badge/Tailscale-required-242424?style=flat-square&logo=tailscale&logoColor=white)](https://majkey25.github.io/selia-wake/setup.html)
 
-Wake your computer through your own Tailscale devices. One primary action, standard controls, useful icons and no decorative graphics. No Selia Wake account, ads, subscription or developer-operated relay. Desktop versions also include The Sleeper role to configure local Wake-on-LAN and export target details.
+Wake your computer through your own Tailscale devices. No Selia Wake account, ads, subscription or developer-operated relay. Desktop versions also include The Sleeper role to configure local Wake-on-LAN and export target details.
 
 [Website](https://majkey25.github.io/selia-wake/) | [Downloads](https://github.com/Majkey25/selia-wake/releases) | [Setup](https://majkey25.github.io/selia-wake/setup.html) | [Terminal](docs/cli.md) | [Privacy](https://majkey25.github.io/selia-wake/privacy.html) | [Support](https://majkey25.github.io/selia-wake/support.html)
 
@@ -39,6 +39,32 @@ The CLI is a single executable with no Flutter, GTK or keyring dependency. GUI a
 3. In the home device's Settings, choose The Waker. Enter the target details or use **Paste Sleeper setup** or **Scan Sleeper QR** on Android. Valid settings save automatically. Check the LAN broadcast and Waker Tailscale IPv4. On desktop, also check its physical LAN source IPv4. Return and start The Waker. Android uses a visible foreground service. Desktop GUI must stay open. Check laptop sleep and lid-close settings yourself. Use **Send local test packet** in Waker Settings to test without remote pairing.
 4. Open Pairing link / QR on The Waker. On User, scan on Android or paste the link. Valid pairing saves automatically. Both forms contain the same secret. Transfer them privately. Camera frames stay on-device; clipboard access requires an explicit action.
 5. Press Wake. “Packet sent” confirms a UDP send, not that the target booted. You can optionally configure **Check computer availability** with the target PC's IPv4 and a TCP port (such as RDP 3389 or SSH 22). When configured, User checks reachability for up to 60 seconds while foregrounded. A successful connection confirms that the TCP service is reachable, not that boot or login completed. Failure is inconclusive because a firewall or stopped service behaves like sleep. Keep the Waker powered and Tailscale connected. No automatic startup or firewall changes are installed.
+
+## What the two confirmations mean
+
+Run **Send local test packet** on the Waker first. That isolates the LAN part of the trip. The remote action adds a request from the User device to the Waker.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant W as Waker
+    participant S as Sleeper
+    U->>W: Wake request over Tailscale
+    W->>S: UDP broadcast on the local network
+    W-->>U: Packet sent
+    opt Availability check enabled
+        U->>S: Try the configured TCP port
+        S-->>U: Connection if the service responds
+    end
+```
+
+| Result | What you know |
+| --- | --- |
+| Packet sent | The Waker sent UDP. The computer may still be asleep. |
+| TCP connection succeeds | The configured service is reachable. Login may still be pending. |
+| Connection times out | Sleep, filtering or a stopped service can all give this result. |
+
+The [relay protocol](lib/core/protocol.dart) covers the request to the Waker. The optional connection check goes to the target computer.
 
 ## Use the terminal
 
