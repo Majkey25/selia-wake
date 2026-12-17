@@ -21,6 +21,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/fonts/OFL.txt
     - assets/scripts/windows-wake.ps1
     - assets/scripts/linux-wake.sh
   fonts:

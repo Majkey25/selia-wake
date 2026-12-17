@@ -3,7 +3,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/Majkey25/selia-wake/build.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=build)](https://github.com/Majkey25/selia-wake/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/Majkey25/selia-wake?style=flat-square&logo=github&label=release)](https://github.com/Majkey25/selia-wake/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Majkey25/selia-wake/total?style=flat-square&logo=github&label=downloads)](https://github.com/Majkey25/selia-wake/releases)
-[![Proprietary license](https://img.shields.io/badge/license-proprietary-555?style=flat-square)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
 [![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://play.google.com/apps/internaltest/4701187673438012050)
 [![Windows and Linux desktop](https://img.shields.io/badge/desktop-Windows%20%7C%20Linux-3584E4?style=flat-square&logo=flutter&logoColor=white)](https://github.com/Majkey25/selia-wake/releases/latest)
@@ -96,9 +96,9 @@ The GUI uses OS secure storage. The CLI uses an unencrypted local configuration 
 
 [Protocol](docs/protocol.md) | [Security review](docs/security-audit.md) | [Verification record](docs/verification.md) | [Data removal](https://majkey25.github.io/selia-wake/delete-data.html)
 
-## Maintainer builds
+## Build from source
 
-Source inspection is public. Building new proprietary material requires license permission, except for the personal ESP32 build permission in [LICENSE](LICENSE). Historical MIT material keeps its earlier grant. The Sleeper role, target setup exchange and theme previews require version 0.3.0 or newer. Hardware wake depends on the target: this development PC did not wake over Wi-Fi in the recorded S3 tests, despite correct packet delivery while awake.
+The Sleeper role, target setup exchange and theme previews require version 0.3.0 or newer. Hardware wake depends on the target: this development PC did not wake over Wi-Fi in the recorded S3 tests, despite correct packet delivery while awake.
 
 GUI toolchain: Flutter 3.47.8, Dart 3.13.7, JDK 17, Android SDK 36. Build desktop targets on their own OS. Linux needs Clang, CMake, Ninja, pkg-config, GTK 3 and libsecret development files. Windows needs Visual Studio C++ desktop tools including ATL.
 
@@ -116,4 +116,4 @@ Android signing uses ignored `android/key.properties` and a private upload keyst
 
 ## License
 
-New original material uses the [Selia Wake Source-Visible Proprietary License](LICENSE), based on SeliaScan's license. Official releases may be installed and used under its terms. [Historical MIT grants](HISTORICAL_MIT_RELEASES.md) remain valid. Dependencies retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+The original code, including the CLI and ESP32 firmware, is available under the [MIT License](LICENSE). [Historical MIT grants](HISTORICAL_MIT_RELEASES.md) remain valid. Dependencies retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).

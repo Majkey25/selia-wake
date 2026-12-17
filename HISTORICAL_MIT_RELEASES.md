@@ -6,9 +6,7 @@ Selia Wake releases [v0.1.0](https://github.com/Majkey25/selia-wake/tree/v0.1.0)
 the MIT License. Original material in repository history through commit
 `833a7262f28ffcf203e683dc6f8ef7a0f816e482` retains that grant.
 
-The new proprietary license applies prospectively to new original material.
-It does not withdraw permissions for earlier MIT copies or override the
-licenses of third-party code. Historical release assets are not replaced.
+The intervening proprietary terms did not revoke earlier MIT grants. The current [MIT License](LICENSE) covers original code. Historical release assets and third-party licenses are unchanged.
 
 ## Original license
 

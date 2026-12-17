@@ -37,6 +37,6 @@ Sleeper uses existing process permissions only. It never requests UAC or polkit 
 
 ## Delivery and verification
 
-Source-visible proprietary material and downloadable official Android, Windows, Linux and CLI releases. Earlier MIT grants and third-party licenses remain valid. Signed Android App Bundle for Google Play internal testing. Application ID com.majkeylab.seliawake. Wakeit already names existing Wake-on-LAN tools, so use the user's fallback name Selia Wake. Version 0.3.0 adds the Sleeper role, target setup exchange and theme previews in Settings.
+MIT-licensed original source code and downloadable official Android, Windows, Linux and CLI releases. Earlier MIT grants and third-party licenses remain valid. Signed Android App Bundle for Google Play internal testing. Application ID com.majkeylab.seliawake. Wakeit already names existing Wake-on-LAN tools, so use the user's fallback name Selia Wake. Version 0.3.0 adds the Sleeper role, target setup exchange and theme previews in Settings.
 
 Check protocol rejection paths, actual UDP payload and destination, role lifecycle, persistence, settings, themes, localization, Android screen-off operation, and a real Windows-to-phone relay request. A physical sleep test needs explicit authorization, an independent awake sender, an armed fallback wake timer and wake-source evidence. OS configuration and packet delivery alone do not establish hardware wake.

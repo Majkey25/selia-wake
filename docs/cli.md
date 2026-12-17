@@ -11,12 +11,7 @@ does not prove execution on those operating systems or actual hardware wake.
 
 ## Build and install
 
-These source-build instructions are for maintainers with prior written
-authorization from Majkey25 under [LICENSE](../LICENSE). The source-visible
-license does not grant general permission to build the CLI. Users may install
-and use unmodified official releases as described in that license.
-
-Authorized maintainers need a current supported Go toolchain, Go 1.25 or newer.
+The CLI source is available under the [MIT License](../LICENSE). To build it, use a current supported Go toolchain, Go 1.25 or newer.
 CI uses Go 1.27.4. From `cli/`:
 
 ```sh
@@ -56,7 +51,7 @@ Copy the executable to the destination computer. On Linux or macOS, make your
 own copy executable with `chmod 755 ./seliawake`. Run it as your normal user.
 You can keep it in your home directory and invoke `./seliawake`, or put it in a
 directory already on your PATH. Use an unmodified official release or your
-authorized maintainer build. Windows uses `seliawake.exe` and
+own build. Windows uses `seliawake.exe` and
 `.\seliawake.exe`. No service, scheduled task, boot startup, firewall rule, or
 system installer is created. Keep Tailscale separately installed and connected.
 

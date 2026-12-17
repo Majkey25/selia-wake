@@ -26,9 +26,7 @@ Do not forward this service from the public internet or use Tailscale Funnel.
 
 ## Build and flash
 
-The license permits personal builds of the unmodified official firmware for
-your own devices. Other new source builds need the permission described in
-[LICENSE](../LICENSE). Dependencies retain their own licenses.
+You can build and modify the firmware under the [MIT License](../LICENSE). Dependencies retain their own licenses.
 
 Use Arduino CLI 1.6.0 and ESP32 Arduino core 3.3.12. Install them from the
 [Arduino CLI project](https://arduino.github.io/arduino-cli/) and

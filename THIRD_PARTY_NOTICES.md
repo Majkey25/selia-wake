@@ -1,6 +1,6 @@
 # Third-party notices
 
-The proprietary license covers original Selia Wake material. It does not
+The MIT License covers original Selia Wake material. It does not
 replace dependency licenses or restrict rights granted by their authors.
 
 * IBM Plex Mono: SIL Open Font License 1.1, [bundled license](assets/fonts/OFL.txt).
@@ -14,7 +14,7 @@ replace dependency licenses or restrict rights granted by their authors.
   `LICENSE` and `PATENTS` notices for the linked runtime and standard library.
 * ESP32 Arduino core, including its Wi-Fi/network libraries: LGPL 2.1 or later.
   ESP-IDF components have their own licenses, including Apache 2.0 components.
-  The companion is distributed as original source for personal builds, without
+  The companion is distributed as original source under MIT, without
   bundling these libraries or a linked firmware binary. Obtain the pinned core
   from Espressif and retain its license files. Redistribution of a linked build
   requires complying with all linked component licenses and the applicable
