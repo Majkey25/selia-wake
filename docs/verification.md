@@ -383,3 +383,13 @@ Google Play internal-track availability must be checked in Play Console separate
   GUI setup; a fresh receiver and request produced the successful capture.
   This extends the awake delivery check, not the physical S3 wake evidence.
   The PC was returned to Sleeper mode with no TCP 45879 listener.
+
+## 13 December 2026, 0.3.2 release preparation
+
+* Version 0.3.2 (3013) includes the Windows wake capability diagnostic and
+  the CLI checks for conflicting configuration fields.
+* On Windows x64, Go 1.27.3 passed `go test -p 2 ./...` and `go vet -p 2 ./...`
+  in `cli`. The release workflow builds its artifacts with Go 1.27.4.
+* These local checks cover the CLI. They do not establish hardware wake,
+  ARM or ESP32 hardware behavior, or Android background reliability.
+  The earlier device observations above remain specific to their builds.
