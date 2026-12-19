@@ -114,6 +114,10 @@ flutter build appbundle --release
 
 Android signing uses ignored `android/key.properties` and a private upload keystore. Release builds do not fall back to debug signing. CLI uses the Go standard library; see [build commands](docs/cli.md). GitHub Actions tests and packages Windows/Linux GUI and CLI architectures. [Release instructions](docs/releases.md) require all installation packages before publishing.
 
+## Contributing
+
+Anyone can contribute. See [Contributing](CONTRIBUTING.md) for the fork-and-PR process and how to check your change.
+
 ## License
 
 The original code, including the CLI and ESP32 firmware, is available under the [MIT License](LICENSE). [Historical MIT grants](HISTORICAL_MIT_RELEASES.md) remain valid. Dependencies retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
