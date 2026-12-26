@@ -137,6 +137,7 @@ void main() {
         await store.save(initial);
         await tester.pumpWidget(app(initial, save: store.save));
         await tester.pumpAndSettle();
+        expect(find.text('BootBell'), findsOneWidget);
         await tester.tap(find.byTooltip('Settings'));
         await autosave(tester);
         expect(find.byTooltip('Revert changes'), findsNothing);
@@ -165,7 +166,7 @@ void main() {
           );
           final sample = find.descendant(
             of: preview,
-            matching: find.text('Selia Wake'),
+            matching: find.text('BootBell'),
           );
           final expected = wakeTheme(
             style,

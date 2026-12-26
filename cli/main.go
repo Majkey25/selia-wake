@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 )
 
-const usage = `Selia Wake CLI | one target, no cloud, no background service
+const usage = `BootBell CLI | one target, no cloud, no background service
 
 seliawake [--config-dir DIRECTORY] COMMAND [FLAGS]
 

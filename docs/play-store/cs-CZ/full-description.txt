@@ -3,7 +3,7 @@ Probuďte kompatibilní počítač jedním tlačítkem přes vlastní zařízen�
 JAK TO FUNGUJE
 Nechte doma zapnutý telefon nebo počítač ve stejné místní síti jako cílový PC. Na tomto zařízení vyberte roli Budič. Na zařízení, které máte u sebe, vyberte Uživatel a spárujte ho s budičem. Potom stiskněte Probudit.
 
-Spící PC nemůže být vlastním budičem. Selia Wake na spícím PC nemusí běžet.
+Spící PC nemůže být vlastním budičem. BootBell na spícím PC nemusí běžet.
 
 FUNKCE
 • Po nastavení probouzení jedním tlačítkem.
@@ -11,11 +11,11 @@ FUNKCE
 • Jedna aplikace pro roli uživatele i budiče.
 • Doprovodné verze pro Windows a Linux.
 • Vestavěný návod a požadavky na připojení.
-• Témata Terminal, Material You a Matrix.
-• Systémový, světlý a tmavý režim témat Terminal a Material You.
+• Motivy Platforma, Material You, Terminal, Matrix a Vlastní.
+• Systémový, světlý a tmavý režim pro motivy Platforma, Material You a Terminal.
 • České a anglické rozhraní.
 • Nastavení a párovací klíče v zabezpečeném úložišti operačního systému.
-• Bez účtu Selia Wake, reklam, předplatného a serveru vývojáře pro předávání požadavků.
+• Bez účtu BootBell, reklam, předplatného a serveru vývojáře pro předávání požadavků.
 
 CO POTŘEBUJETE
 Na zařízení uživatele i budiče samostatně nainstalujte Tailscale, přihlaste je do své sítě tailnet a povolte jejich vzájemnou komunikaci. Tailscale je samostatná služba s vlastním účtem a podmínkami.

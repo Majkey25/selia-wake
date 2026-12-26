@@ -38,7 +38,7 @@ jobs:
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: selia-wake-android-debug
+          name: bootbell-android-debug
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
       - run: ./gradlew :app:testDebugUnitTest
@@ -73,13 +73,19 @@ jobs:
         run: cp LICENSE HISTORICAL_MIT_RELEASES.md THIRD_PARTY_NOTICES.md build/linux/x64/release/bundle/
       - if: matrix.platform == 'windows'
         shell: pwsh
-        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath selia-wake-windows-x64.zip
+        run: |
+          $info = (Get-Item build/windows/x64/runner/Release/seliawake.exe).VersionInfo
+          if ($info.FileDescription -cne 'BootBell') { throw 'Unexpected Windows app name' }
+          if ($info.CompanyName -cne 'MajkeyLab' -or $info.ProductName -cne 'Selia Wake') {
+            throw 'Windows secure storage path changed'
+          }
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath bootbell-windows-x64.zip
       - if: matrix.platform == 'linux'
-        run: tar -czf selia-wake-linux-x64.tar.gz -C build/linux/x64/release/bundle .
+        run: tar -czf bootbell-linux-x64.tar.gz -C build/linux/x64/release/bundle .
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: selia-wake-${{ matrix.platform }}-x64
-          path: selia-wake-${{ matrix.platform }}-x64.*
+          name: bootbell-${{ matrix.platform }}-x64
+          path: bootbell-${{ matrix.platform }}-x64.*
           if-no-files-found: error
   cli:
     needs: verify
@@ -116,7 +122,7 @@ jobs:
             cp ../LICENSE ../HISTORICAL_MIT_RELEASES.md ../THIRD_PARTY_NOTICES.md ../docs/cli.md "dist/$label/"
             cp "$(go env GOROOT)/LICENSE" "dist/$label/GO-LICENSE"
             cp "$(go env GOROOT)/PATENTS" "dist/$label/GO-PATENTS"
-            tar -czf "selia-wake-cli-linux-$label.tar.gz" -C "dist/$label" .
+            tar -czf "bootbell-cli-linux-$label.tar.gz" -C "dist/$label" .
           done
       - if: runner.os == 'Windows'
         run: go build -trimpath -ldflags="-s -w" -o dist/seliawake.exe .
@@ -129,11 +135,11 @@ jobs:
           $goInstallRoot = go env GOROOT
           Copy-Item -LiteralPath (Join-Path $goInstallRoot 'LICENSE') -Destination dist/GO-LICENSE
           Copy-Item -LiteralPath (Join-Path $goInstallRoot 'PATENTS') -Destination dist/GO-PATENTS
-          Compress-Archive -Path dist/* -DestinationPath selia-wake-cli-windows-x64.zip
+          Compress-Archive -Path dist/* -DestinationPath bootbell-cli-windows-x64.zip
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: selia-wake-cli-${{ runner.os }}
-          path: cli/selia-wake-cli-*.*
+          name: bootbell-cli-${{ runner.os }}
+          path: cli/bootbell-cli-*.*
           if-no-files-found: error
   firmware:
     needs: verify

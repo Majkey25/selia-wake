@@ -90,11 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "MajkeyLab" "\0"
-            VALUE "FileDescription", "Selia Wake" "\0"
+            VALUE "FileDescription", "BootBell" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "seliawake" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 MajkeyLab" "\0"
             VALUE "OriginalFilename", "seliawake.exe" "\0"
+            // flutter_secure_storage_windows locates existing data by CompanyName and ProductName.
             VALUE "ProductName", "Selia Wake" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

@@ -383,3 +383,23 @@ Google Play internal-track availability must be checked in Play Console separate
   GUI setup; a fresh receiver and request produced the successful capture.
   This extends the awake delivery check, not the physical S3 wake evidence.
   The PC was returned to Sleeper mode with no TCP 45879 listener.
+
+## 26 December 2026, BootBell 0.4.0+3013
+
+* Flutter 3.47.8 resolved the locked dependencies. Formatting and
+  `dart analyze --fatal-infos .` passed. On Windows, 53 focused tests passed
+  across the home screen, settings and protocol suites.
+  Six temporary widget tests rendered the same synthetic English and Czech
+  screens before and after the rename. They covered Android, Windows and Linux
+  home screens and the Android theme previews, setup guide and privacy page.
+* Windows Go 1.27.5 tests and vet passed. The network tests used loopback.
+  The ESP32 protocol test passed on the Windows host. MSVC linked the Windows
+  version resource into the test executable. Its file description was BootBell
+  and the company and product fields still matched the secure storage path.
+* Obscura rendered all six local website pages at 390 and 1440 pixels before
+  and after the change. No page exceeded the viewport width. All 78 local
+  links and anchors resolved. GitHub Releases replaced the unavailable
+  Google Play internal test link for Android downloads.
+* This local pass did not exercise an installed upgrade, a real keyring,
+  native desktop windows, Android hardware, ARM or ESP32 hardware, or PC wake.
+  Signing, CI, package distribution and Play availability need separate checks.

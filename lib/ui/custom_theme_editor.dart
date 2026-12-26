@@ -204,7 +204,7 @@ class _CustomThemeEditorState extends State<CustomThemeEditor>
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Selia Wake',
+                        'BootBell',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       Text(

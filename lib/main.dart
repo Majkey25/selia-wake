@@ -11,17 +11,17 @@ import 'ui/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const SeliaWakeApp());
+  runApp(const BootBellApp());
 }
 
-class SeliaWakeApp extends StatefulWidget {
-  const SeliaWakeApp({super.key});
+class BootBellApp extends StatefulWidget {
+  const BootBellApp({super.key});
 
   @override
-  State<SeliaWakeApp> createState() => _SeliaWakeAppState();
+  State<BootBellApp> createState() => _BootBellAppState();
 }
 
-class _SeliaWakeAppState extends State<SeliaWakeApp> {
+class _BootBellAppState extends State<BootBellApp> {
   final _store = SettingsStore();
   Settings? _settings;
   bool _loading = true;
@@ -58,7 +58,7 @@ class _SeliaWakeAppState extends State<SeliaWakeApp> {
     builder: (light, dark) {
       final settings = _settings;
       return MaterialApp(
-        title: 'Selia Wake',
+        title: 'BootBell',
         debugShowCheckedModeBanner: false,
         theme: wakeTheme(
           settings?.theme ?? WakeTheme.platform,
@@ -102,7 +102,7 @@ class _SeliaWakeAppState extends State<SeliaWakeApp> {
                               ),
                               const SizedBox(height: 24),
                               Text(
-                                'Selia Wake',
+                                'BootBell',
                                 style: Theme.of(
                                   context,
                                 ).textTheme.headlineMedium,

@@ -105,7 +105,7 @@ class ThemePreviews extends StatelessWidget {
                                                   CrossAxisAlignment.stretch,
                                               children: [
                                                 Text(
-                                                  'Selia Wake',
+                                                  'BootBell',
                                                   style: Theme.of(
                                                     context,
                                                   ).textTheme.bodyMedium,

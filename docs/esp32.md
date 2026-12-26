@@ -1,4 +1,4 @@
-# ESP32 companion Waker
+# BootBell ESP32 companion Waker
 
 This experimental firmware turns a Wi-Fi ESP32 into a local Wake-on-LAN relay.
 It is separate from the Flutter app and Go CLI. It does not support AVR Uno,

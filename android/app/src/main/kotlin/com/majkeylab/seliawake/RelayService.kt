@@ -237,7 +237,7 @@ class RelayService : Service() {
         val czech = config.language == "cs"
         val channelId = "relay_${config.language}"
         manager.createNotificationChannel(NotificationChannel(channelId,
-            if (czech) "Relé Selia Wake" else "Selia Wake relay", NotificationManager.IMPORTANCE_LOW))
+            if (czech) "Relé BootBell" else "BootBell relay", NotificationManager.IMPORTANCE_LOW))
         if (manager.getNotificationChannel(channelId)?.importance == NotificationManager.IMPORTANCE_NONE) {
             throw RelayFailure("notification_permission_denied")
         }
@@ -254,7 +254,7 @@ class RelayService : Service() {
         }
         return Notification.Builder(this, channelId)
             .setSmallIcon(android.R.drawable.ic_lock_power_off)
-            .setContentTitle(if (czech) "Selia Wake – relé" else "Selia Wake relay")
+            .setContentTitle(if (czech) "BootBell – relé" else "BootBell relay")
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(open)

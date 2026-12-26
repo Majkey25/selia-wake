@@ -1,4 +1,6 @@
-# Standalone CLI
+# BootBell CLI
+
+The BootBell CLI keeps its original executable name and configuration directory so existing scripts and pairings still work.
 
 The Go CLI in `cli/` uses only the standard library. It needs no Flutter runtime,
 cloud service, shell commands, or network discovery. A single executable can act

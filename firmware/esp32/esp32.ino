@@ -675,7 +675,7 @@ static void handleHttpClient(WiFiClient client) {
 
 static void printHelp() {
     Serial.println();
-    Serial.println("Selia Waker ESP32 - Interactive Commands:");
+    Serial.println("BootBell ESP32 - Interactive Commands:");
     Serial.println("  help                                - Show this command reference");
     Serial.println("  status                              - Show system, network, clock and target status");
     Serial.println("  set-wifi <ssid> [password]          - Configure Wi-Fi credentials (supports \"quotes\")");
@@ -693,7 +693,7 @@ static void printHelp() {
 
 static void printStatus() {
     Serial.println();
-    Serial.println("--- Selia Waker ESP32 Status ---");
+    Serial.println("--- BootBell ESP32 Status ---");
     Serial.print("Wi-Fi SSID:       ");
     Serial.println(s_wifi_ssid.length() > 0 ? s_wifi_ssid : "(none configured)");
 
@@ -776,7 +776,7 @@ static void handlePair() {
     Serial.print("seliawake://pair?data=");
     Serial.println(encoded_data);
     Serial.println("==========================");
-    Serial.println("Scan QR code or import this URI into Selia Waker app.");
+    Serial.println("Scan the QR code or import this URI into BootBell.");
     Serial.println();
 }
 
@@ -1025,7 +1025,7 @@ void setup() {
 
     Serial.println();
     Serial.println("=================================================");
-    Serial.println(" Selia Waker ESP32 Companion Relay v1.0");
+    Serial.println(" BootBell ESP32 Companion Relay v1.0");
     Serial.println("=================================================");
 
     loadSettings();

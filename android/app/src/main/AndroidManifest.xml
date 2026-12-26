@@ -13,7 +13,7 @@
         android:usesPermissionFlags="neverForLocation" />
     <application
         android:name="${applicationName}"
-        android:label="Selia Wake"
+        android:label="BootBell"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true"
         android:allowBackup="false"

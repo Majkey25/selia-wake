@@ -1,6 +1,6 @@
 # Third-party notices
 
-The MIT License covers original Selia Wake material. It does not
+The MIT License covers original BootBell material. It does not
 replace dependency licenses or restrict rights granted by their authors.
 
 * IBM Plex Mono: SIL Open Font License 1.1, [bundled license](assets/fonts/OFL.txt).

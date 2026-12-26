@@ -1,16 +1,16 @@
-# Selia Wake
+# BootBell
 
 [![Build](https://img.shields.io/github/actions/workflow/status/Majkey25/selia-wake/build.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=build)](https://github.com/Majkey25/selia-wake/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/Majkey25/selia-wake?style=flat-square&logo=github&label=release)](https://github.com/Majkey25/selia-wake/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Majkey25/selia-wake/total?style=flat-square&logo=github&label=downloads)](https://github.com/Majkey25/selia-wake/releases)
 [![MIT License](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
-[![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://play.google.com/apps/internaltest/4701187673438012050)
+[![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Majkey25/selia-wake/releases)
 [![Windows and Linux desktop](https://img.shields.io/badge/desktop-Windows%20%7C%20Linux-3584E4?style=flat-square&logo=flutter&logoColor=white)](https://github.com/Majkey25/selia-wake/releases/latest)
 [![CLI x64, ARM64 and ARMv7](https://img.shields.io/badge/CLI-x64%20%7C%20ARM64%20%7C%20ARMv7-00ADD8?style=flat-square&logo=go&logoColor=white)](docs/cli.md)
 [![Tailscale required](https://img.shields.io/badge/Tailscale-required-242424?style=flat-square&logo=tailscale&logoColor=white)](https://majkey25.github.io/selia-wake/setup.html)
 
-Wake your computer through your own Tailscale devices. No Selia Wake account, ads, subscription or developer-operated relay. Desktop versions also include The Sleeper role to configure local Wake-on-LAN and export target details.
+Wake your computer through your own Tailscale devices. No BootBell account, ads, subscription or developer-operated relay. Desktop versions also include The Sleeper role to configure local Wake-on-LAN and export target details.
 
 [Website](https://majkey25.github.io/selia-wake/) | [Downloads](https://github.com/Majkey25/selia-wake/releases) | [Setup](https://majkey25.github.io/selia-wake/setup.html) | [Terminal](docs/cli.md) | [Privacy](https://majkey25.github.io/selia-wake/privacy.html) | [Support](https://majkey25.github.io/selia-wake/support.html)
 
@@ -18,23 +18,25 @@ Wake your computer through your own Tailscale devices. No Selia Wake account, ad
 
 Download an archive from [Releases](https://github.com/Majkey25/selia-wake/releases), verify its SHA-256 against `SHA256SUMS`, and extract the whole archive. Each new release includes the following packages. Historical releases keep their original contents.
 
+BootBell 0.4.0 updates Selia Wake in place on Android. Keep the existing app installed to retain settings and pairings. Desktop and CLI archives keep the executable names `seliawake` and `seliawake.exe` so existing shortcuts and scripts keep working. Pairing links and target setup links still start with `seliawake://`.
+
 | Device | Package | Start |
 | --- | --- | --- |
-| Android 8+ | `selia-wake-android.apk` | Install the signed APK, or join [invited Google Play internal testing](https://play.google.com/apps/internaltest/4701187673438012050). |
-| Windows x64 GUI | `selia-wake-windows-x64.zip` | Open `seliawake.exe` inside the extracted folder. |
-| Linux x64 GUI | `selia-wake-linux-x64.tar.gz` | Run `./seliawake`. Requires GTK 3 and an unlocked Secret Service keyring. |
-| Windows x64 CLI | `selia-wake-cli-windows-x64.zip` | Run `.\seliawake.exe help` in its extracted folder. |
-| Linux x64 CLI | `selia-wake-cli-linux-x64.tar.gz` | Run `./seliawake help`. |
-| Linux ARM64 CLI | `selia-wake-cli-linux-arm64.tar.gz` | For a compatible 64-bit OS, including Raspberry Pi OS. |
-| Linux ARMv7 CLI | `selia-wake-cli-linux-armv7.tar.gz` | For a compatible 32-bit ARMv7 OS. First-generation Pi Zero and Pi 1 are ARMv6 and need a different build. |
+| Android 8+ | `bootbell-android.apk` | Install the [signed APK from GitHub Releases](https://github.com/Majkey25/selia-wake/releases). |
+| Windows x64 GUI | `bootbell-windows-x64.zip` | Open `seliawake.exe` inside the extracted folder. |
+| Linux x64 GUI | `bootbell-linux-x64.tar.gz` | Run `./seliawake`. Requires GTK 3 and an unlocked Secret Service keyring. |
+| Windows x64 CLI | `bootbell-cli-windows-x64.zip` | Run `.\seliawake.exe help` in its extracted folder. |
+| Linux x64 CLI | `bootbell-cli-linux-x64.tar.gz` | Run `./seliawake help`. |
+| Linux ARM64 CLI | `bootbell-cli-linux-arm64.tar.gz` | For a compatible 64-bit OS, including Raspberry Pi OS. |
+| Linux ARMv7 CLI | `bootbell-cli-linux-armv7.tar.gz` | For a compatible 32-bit ARMv7 OS. First-generation Pi Zero and Pi 1 are ARMv6 and need a different build. |
 
-The CLI is a single executable with no Flutter, GTK or keyring dependency. GUI and CLI settings are separate. Run one relay per device because both use TCP 45879. Windows GUI may need the Visual C++ runtime. Google Play is internal testing, not public production.
+The CLI is a single executable with no Flutter, GTK or keyring dependency. GUI and CLI settings are separate. Run one relay per device because both use TCP 45879. Windows GUI may need the Visual C++ runtime.
 
 [ESP32 Arduino companion firmware](docs/esp32.md) is a separate board-specific installation requiring a Tailscale gateway. It is not a universal Arduino binary. Other microcontrollers need their own port and compatible networking; this app cannot install on every device.
 
 ## Connect your devices
 
-1. Enable Wake-on-LAN in the target's firmware and connected network adapter. On Windows and Linux desktop, **The Sleeper** inspects physical adapters and configures OS wake settings using existing permissions. It does not request administrator access. If denied, configure that adapter separately through native OS tools; do not elevate Selia Wake. Stored settings do not prove driver activation. BIOS/UEFI settings must still be verified in firmware. Linux `ethtool` settings apply at runtime and may need NetworkManager configuration to persist. Sleeper exports a target QR/link with network details but **no secret key**. Copy is explicit. Wi-Fi targets require adapter, driver and firmware WoWLAN support. [Wireless setup](https://majkey25.github.io/selia-wake/setup.html#wowlan) includes the Windows checks. A normal phone charging cable does not provide USB remote wake.
+1. Enable Wake-on-LAN in the target's firmware and connected network adapter. On Windows and Linux desktop, **The Sleeper** inspects physical adapters and configures OS wake settings using existing permissions. It does not request administrator access. If denied, configure that adapter separately through native OS tools; do not elevate BootBell. Stored settings do not prove driver activation. BIOS/UEFI settings must still be verified in firmware. Linux `ethtool` settings apply at runtime and may need NetworkManager configuration to persist. Sleeper exports a target QR/link with network details but **no secret key**. Copy is explicit. Wi-Fi targets require adapter, driver and firmware WoWLAN support. [Wireless setup](https://majkey25.github.io/selia-wake/setup.html#wowlan) includes the Windows checks. A normal phone charging cable does not provide USB remote wake.
 2. Install Tailscale separately on your always-awake **Waker** and remote **User** device. Connect both to your tailnet. Keep the Waker on the target's physical LAN. A spare phone, laptop, desktop or Raspberry Pi can fill this role. The sleeping target cannot be its own Waker. If you want remote availability checking, also install Tailscale on the target PC.
 3. In the home device's Settings, choose The Waker. Enter the target details or use **Paste Sleeper setup** or **Scan Sleeper QR** on Android. Valid settings save automatically. Check the LAN broadcast and Waker Tailscale IPv4. On desktop, also check its physical LAN source IPv4. Return and start The Waker. Android uses a visible foreground service. Desktop GUI must stay open. Check laptop sleep and lid-close settings yourself. Use **Send local test packet** in Waker Settings to test without remote pairing.
 4. Open Pairing link / QR on The Waker. On User, scan on Android or paste the link. Valid pairing saves automatically. Both forms contain the same secret. Transfer them privately. Camera frames stay on-device; clipboard access requires an explicit action.

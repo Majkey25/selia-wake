@@ -11,6 +11,17 @@ import (
 	"testing"
 )
 
+func TestDefaultConfigDirSurvivesRebranding(t *testing.T) {
+	root, err := os.UserConfigDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir, err := defaultConfigDir()
+	if err != nil || dir != filepath.Join(root, "seliawake-cli") {
+		t.Fatalf("changed default configuration directory: %v", err)
+	}
+}
+
 func TestConfigIsPrivateAtomicAndNeverOverwritten(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "config")
 	c := config{Role: "user", Pairing: testPairing()}
@@ -93,8 +104,12 @@ func TestCLIImportStatusAndExplicitExport(t *testing.T) {
 			t.Fatal("invalid command accepted or secret reflected")
 		}
 	}
-	if err := run(context.Background(), []string{"help"}, strings.NewReader(""), io.Discard); err != nil {
+	out.Reset()
+	if err := run(context.Background(), []string{"help"}, strings.NewReader(""), &out); err != nil {
 		t.Fatal(err)
+	}
+	if !strings.HasPrefix(out.String(), "BootBell CLI") {
+		t.Fatal("help is missing the product name")
 	}
 }
 

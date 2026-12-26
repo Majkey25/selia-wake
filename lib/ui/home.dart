@@ -420,7 +420,7 @@ class _WakeHomeState extends State<WakeHome> with WidgetsBindingObserver {
               );
     final label = waker ? (running ? s.stop : s.start) : s.wake;
     return WakeScaffold(
-      title: 'Selia Wake',
+      title: 'BootBell',
       actions: [
         WakeIconButton(
           tooltip: s.settings,

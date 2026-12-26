@@ -3,7 +3,7 @@ Wake a compatible computer with one button, using your own devices and Tailscale
 HOW IT WORKS
 Keep a phone or computer awake at home on the same local network as the PC you want to wake. Select The Waker on that device. On the device you carry, select User and pair with the Waker. Then press Wake.
 
-The sleeping PC cannot be its own Waker. Selia Wake does not need to run on the sleeping PC.
+The sleeping PC cannot be its own Waker. BootBell does not need to run on the sleeping PC.
 
 FEATURES
 • One-button wake after setup.
@@ -11,11 +11,11 @@ FEATURES
 • The same app supports User and Waker roles.
 • Companion builds for Windows and Linux.
 • A built-in setup guide and connection requirements.
-• Terminal, Material You and Matrix themes.
-• System, light and dark appearance for Terminal and Material You.
+• Platform, Material You, Terminal, Matrix and custom themes.
+• System, light and dark appearance for Platform, Material You and Terminal.
 • English and Czech interface.
 • Settings and pairing keys stored in operating-system secure storage.
-• No Selia Wake account, ads, subscriptions or developer-operated relay server.
+• No BootBell account, ads, subscriptions or developer-operated relay server.
 
 WHAT YOU NEED
 Install Tailscale separately on the User and Waker devices, sign in to your own tailnet, and allow those devices to communicate. Tailscale is a separate service with its own account and terms.

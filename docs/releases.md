@@ -2,19 +2,21 @@
 
 This is the maintainer checklist. Never replace historical release assets with newer builds.
 
+Use the `bootbell-` archive prefix from 0.4.0 onward. Keep the desktop and CLI executable names unchanged for existing shortcuts and scripts. On Windows, the secure storage plugin uses the version resource fields `CompanyName` and `ProductName` to locate existing settings. Keep those fields stable across upgrades.
+
 1. Set the Flutter version and Android version code in `pubspec.yaml`. Use a new `vX.Y.Z` tag. Keep test builds marked as prereleases.
 2. Run Flutter analysis and tests, Go tests and vet on Windows and Linux, and the CLI race test on Linux. Review protocol, storage and platform changes. Record checks and untested hardware in `verification.md`.
 3. Build signed Android APK and AAB locally using the private upload keystore. Keep signing files outside Git. Verify the signing certificate, APK alignment and AAB validation. Never substitute a debug key.
 4. Push the reviewed commit. Wait for all jobs in `build.yml`. Download the GUI and CLI artifacts from that exact commit's successful workflow. Cross-builds do not prove ARM hardware execution.
 5. Create a draft GitHub prerelease with these assets:
 
-   * `selia-wake-android.apk`
-   * `selia-wake-windows-x64.zip`
-   * `selia-wake-linux-x64.tar.gz`
-   * `selia-wake-cli-windows-x64.zip`
-   * `selia-wake-cli-linux-x64.tar.gz`
-   * `selia-wake-cli-linux-arm64.tar.gz`
-   * `selia-wake-cli-linux-armv7.tar.gz`
+   * `bootbell-android.apk`
+   * `bootbell-windows-x64.zip`
+   * `bootbell-linux-x64.tar.gz`
+   * `bootbell-cli-windows-x64.zip`
+   * `bootbell-cli-linux-x64.tar.gz`
+   * `bootbell-cli-linux-arm64.tar.gz`
+   * `bootbell-cli-linux-armv7.tar.gz`
    * `SHA256SUMS`
 
 6. Include the current license, historical MIT notice and third-party notices in archives. CLI archives also include the linked Go runtime's `LICENSE` and `PATENTS`. Add companion firmware separately with its board identifier, build instructions and explicit hardware-test status.

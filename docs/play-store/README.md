@@ -1,6 +1,6 @@
 # Google Play listing copy
 
-The English and Czech text in `en-US/` and `cs-CZ/` describes source commit `833a7262f28ffcf203e683dc6f8ef7a0f816e482` (0.1.2+4). It is listing copy, not evidence of a device test, hardware compatibility or Google Play approval.
+The English and Czech text in `en-US/` and `cs-CZ/` describes BootBell 0.4.0 for Android. It is listing copy, not evidence of a device test, hardware compatibility or Google Play approval.
 
 Each locale contains a title, short description and full description as plain UTF-8 text. These files contain no donation links. Keep the hardware requirements and the distinction between packet transmission and confirmed boot in both translations.
 
