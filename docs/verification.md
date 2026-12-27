@@ -403,3 +403,13 @@ Google Play internal-track availability must be checked in Play Console separate
 * This local pass did not exercise an installed upgrade, a real keyring,
   native desktop windows, Android hardware, ARM or ESP32 hardware, or PC wake.
   Signing, CI, package distribution and Play availability need separate checks.
+
+## 27 December 2026, BootBell 0.4.1+3014
+
+* The Android target parser rejected the mixed separators used by the CLI
+  packet test and accepted by the Flutter validator. The new JVM test failed
+  on the old parser. Both tests then passed ten times with the fix.
+* The compact form and all three separated forms produced the same 102 bytes.
+  Malformed addresses, the all-zero address and a multicast address were
+  rejected. These checks used synthetic data and sent no packets. They do
+  not establish relay delivery, hardware wake or Play availability.
