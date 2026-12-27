@@ -15,8 +15,8 @@ internal data class WakeTarget(val mac: ByteArray, val broadcast: Inet4Address) 
         fun parse(mac: String, broadcast: String): WakeTarget {
             val compact = when {
                 mac.matches(Regex("[0-9a-fA-F]{12}")) -> mac
-                mac.matches(Regex("(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}")) -> mac.replace(":", "")
-                mac.matches(Regex("(?:[0-9a-fA-F]{2}-){5}[0-9a-fA-F]{2}")) -> mac.replace("-", "")
+                mac.matches(Regex("(?:[0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}")) ->
+                    mac.replace(":", "").replace("-", "")
                 else -> throw RelayFailure("invalid_request")
             }
             val bytes = ByteArray(6) { compact.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
