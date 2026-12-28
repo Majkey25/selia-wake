@@ -25,3 +25,5 @@ Use the `bootbell-` archive prefix from 0.4.0 onward. Keep the desktop and CLI e
 9. Upload the matching signed AAB only to Google Play internal testing. Confirm the new version is available to the selected internal testers. A GitHub release or successful upload does not prove Play availability. Production publication requires separate authorization.
 
 CI generates tested desktop and CLI artifacts. It does not hold the Android signing key, publish incomplete releases or modify already-published assets. Android publication and final draft release publication remain deliberate maintainer actions.
+
+Release tags repeat Flutter verification. When the same commit passed on `main` and all five CI artifacts are available, the tag summary links to that run for the platform checks and packages. If the lookup fails or a package is missing, CI rebuilds all targets. To force a fresh build, run **Build and check** manually on the tag.

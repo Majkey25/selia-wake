@@ -10,6 +10,8 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    outputs:
+      reuse: ${{ steps.main-build.outputs.reuse }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: subosito/flutter-action@v2.23.0
@@ -20,8 +22,50 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test
+      - name: Find a complete main build for this release tag
+        id: main-build
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: python3 {0}
+        run: |
+          import json
+          import os
+          from http.client import HTTPException
+          from urllib.request import urlopen
+
+          sha = os.environ["GITHUB_SHA"]
+          api = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/actions"
+
+          def get(path):
+              with urlopen(f"{api}/{path}", timeout=10) as response:
+                  return json.load(response)
+
+          try:
+              query = f"event=push&branch=main&status=success&head_sha={sha}&per_page=1"
+              runs = get(f"workflows/build.yml/runs?{query}")["workflow_runs"]
+              if not runs:
+                  raise SystemExit
+              run = runs[0]
+              if (run["head_sha"] != sha or run["event"] != "push"
+                      or run["head_branch"] != "main" or run["conclusion"] != "success"):
+                  raise SystemExit
+              url = run["html_url"]
+              assets = get(f"runs/{run['id']}/artifacts")["artifacts"]
+              available = {a["name"] for a in assets if a["expired"] is False and a["size_in_bytes"] > 0}
+          except (HTTPException, OSError, ValueError, KeyError, TypeError):
+              print("Could not verify a previous build. Building all targets.")
+              raise SystemExit
+
+          if available == {
+              "bootbell-android-debug", "bootbell-cli-Linux", "bootbell-cli-Windows",
+              "bootbell-linux-x64", "bootbell-windows-x64",
+          }:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(f"Using [main checks and packages]({url}) for `{sha}`.", file=summary)
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print("reuse=true", file=output)
   android:
     needs: verify
+    if: needs.verify.outputs.reuse != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -45,6 +89,7 @@ jobs:
         working-directory: android
   desktop:
     needs: verify
+    if: needs.verify.outputs.reuse != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -89,6 +134,7 @@ jobs:
           if-no-files-found: error
   cli:
     needs: verify
+    if: needs.verify.outputs.reuse != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -143,6 +189,7 @@ jobs:
           if-no-files-found: error
   firmware:
     needs: verify
+    if: needs.verify.outputs.reuse != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
