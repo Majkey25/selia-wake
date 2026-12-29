@@ -10,7 +10,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   crypto: ^3.0.8
-  dynamic_color: ^1.8.1
+  dynamic_color: ^2.1.0
   fluent_ui: ^4.17.0
   flutter_secure_storage: ^10.0.0
   qr_flutter: 4.1.0
